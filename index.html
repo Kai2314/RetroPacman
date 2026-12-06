@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>復古吃豆人</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="stats">
+      <div class="stat"><span class="lbl">分數</span><span id="score" class="val">0</span></div>
+      <div class="stat"><span class="lbl">最高分</span><span id="hi" class="val">0</span></div>
+      <div class="stat"><span class="lbl">關卡</span><span id="level" class="val">1</span></div>
+    </div>
+    <div class="bar">
+      <div id="lives" aria-label="剩餘命數"></div>
+      <div class="btns">
+        <button id="btnMute" class="ibtn" aria-label="靜音">🔊</button>
+        <button id="btnPause" class="ibtn" aria-label="暫停">⏸</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage"><canvas id="game"></canvas></main>
+
+  <footer id="pad">
+    <div class="dpad">
+      <button class="dbtn up" data-d="0" aria-label="上">▲</button>
+      <button class="dbtn left" data-d="1" aria-label="左">◀</button>
+      <div class="dcenter"></div>
+      <button class="dbtn right" data-d="3" aria-label="右">▶</button>
+      <button class="dbtn down" data-d="2" aria-label="下">▼</button>
+    </div>
+  </footer>
+
+  <section id="titleO" class="overlay">
+    <h1>PAC-MAN</h1>
+    <h2>復古像素吃豆人</h2>
+    <div class="ghosts"><i style="--c:#f00"></i><i style="--c:#ffb8ff"></i><i style="--c:#0ff"></i><i style="--c:#ffb852"></i></div>
+    <button id="btnStart" class="big">開始遊戲</button>
+    <p class="tip">在螢幕上滑動，或按下方方向鍵<br>電腦可用方向鍵 ← ↑ → ↓</p>
+  </section>
+
+  <section id="pauseO" class="overlay hidden">
+    <h1>暫停中</h1>
+    <button id="btnResume" class="big">繼續遊戲</button>
+    <button id="btnQuit" class="big alt">回到標題</button>
+  </section>
+
+  <section id="overO" class="overlay hidden">
+    <h1>GAME OVER</h1>
+    <h2 id="finalScore">分數 0</h2>
+    <button id="btnAgain" class="big">再玩一次</button>
+  </section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
