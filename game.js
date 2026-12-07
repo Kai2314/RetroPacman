@@ -427,12 +427,16 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) setPa
 
 /* ---- 版面 ---- */
 function fit() {
+  const vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight) / 100;
+  document.documentElement.style.setProperty('--dvh', vh + 'px');
   const st = $('stage'), w = st.clientWidth - 4, h = st.clientHeight - 8;
   if (w <= 0 || h <= 0) return;
   const s = Math.min(w / cv.width, h / cv.height);
   cv.style.width = Math.floor(cv.width * s) + 'px'; cv.style.height = Math.floor(cv.height * s) + 'px';
 }
-window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 150));
+window.addEventListener('resize', fit);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+setInterval(fit, 1000); window.addEventListener('orientationchange', () => setTimeout(fit, 150));
 
 /* ---- 主迴圈（永遠先排下一幀，錯誤不會讓遊戲卡死） ---- */
 let last = performance.now();
